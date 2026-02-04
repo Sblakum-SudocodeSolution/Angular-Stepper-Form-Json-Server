@@ -1,0 +1,31 @@
+<div class="parent" [formGroup]="group">
+  <mat-form-field>
+    <mat-label>Mobile Number</mat-label>
+    <input
+      matInput
+      type="number"
+      maxlength="10"
+      minlength="1"
+      placeholder="Enter Mobile Number"
+      formControlName="mobileNumber"
+    />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Email</mat-label>
+    <input
+      matInput
+      type="email"
+      placeholder="Enter Email"
+      formControlName="email"
+    />
+  </mat-form-field>
+
+  <!-- <mat-form-field> -->
+    <mat-label>Document</mat-label>
+    <input type="file" accept="image/*" (change)="onFileChange($event)" />
+  <!-- </mat-form-field> -->
+  @if ( imagePreview ) {
+  <img [src]="imagePreview" width="120" style="margin-top: 10px" />
+  }
+</div>

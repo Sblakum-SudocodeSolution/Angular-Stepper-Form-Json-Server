@@ -1,0 +1,95 @@
+<div class="border p-4">
+  <form [formGroup]="userForm" autocomplete="off" (ngSubmit)="saveUser()">
+    <div class="mb-3">
+      <label for="name" class="form-label">Name</label>
+      <input
+        type="text"
+        class="form-control"
+        id="name"
+        placeholder="Enter Name"
+        formControlName="name"
+      />
+      @if (userFormControls['name'].touched && userFormControls['name'].invalid)
+      {
+      <small class="err">Required</small>
+      }
+    </div>
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input
+        type="email"
+        class="form-control"
+        placeholder="Enter Email"
+        id="email"
+        formControlName="email"
+      />
+      @if (userFormControls['email'].touched &&
+      userFormControls['email'].invalid) { @if
+      (userFormControls['email'].hasError('email')) {
+      <small class="err">Invalid Email Formate</small>
+      }@else {
+      <small class="err">Required</small> } }
+    </div>
+
+    <div class="mb-3">
+      <select
+        class="form-select"
+        formControlName="counry"
+        aria-label="Default select example"
+      >
+        <option value="" disabled>Select Country</option>
+        <option value="india">India</option>
+        <option value="dubai">Dubai</option>
+        <option value="usa">USA</option>
+      </select>
+
+      @if (userFormControls['counry'].touched &&
+      userFormControls['counry'].invalid) {
+      <small class="err">Required</small>
+      }
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-8">
+        <label for="formFile" class="form-label">Upload Profile pic</label>
+        <input
+          class="form-control"
+          type="file"
+          accept="image/*"
+          (change)="onFileChange($event)"
+          id="formFile"
+        />
+      </div>
+      @if (imagePreview) {
+      <div class="col-4 text-center border p-2">
+        <img [src]="imagePreview" height="200" width="150" />
+      </div>
+
+      } @if (userFormControls['profilePic'].touched &&
+      userFormControls['profilePic'].invalid) {
+      <small class="err">Profile picture is required</small>
+      }
+    </div>
+
+    <div class="mb-3 form-check">
+      <input
+        type="checkbox"
+        formControlName="terms"
+        class="form-check-input"
+        id="accept"
+      />
+      <label class="form-check-label" for="accept">terms & condtions</label>
+
+      @if (userFormControls['terms'].touched &&
+      userFormControls['terms'].invalid) {
+      <small class="err">Please accept terms & condtions</small> }
+    </div>
+
+    @if (currentId != null) {
+    <button type="submit" class="btn btn-warning">Update</button>
+    }@else{
+    <button type="submit" class="btn btn-primary">Submit</button>
+
+    }
+  </form>
+</div>

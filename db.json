@@ -1,0 +1,52 @@
+{
+  "users": [
+    {
+      "id": "0e05",
+      "firstName": "lakum",
+      "lastName": "sidhdharth",
+      "mobileNumber": 222222,
+      "email": "test44",
+      "weight": 3333,
+      "height": 222
+    },
+    {
+      "id": "6917",
+      "firstName": "opop",
+      "lastName": "opop",
+      "mobileNumber": 898989,
+      "email": "ytyt7687",
+      "weight": 7878,
+      "height": 989
+    }
+  ],
+  "stepper-users": [
+    {
+      "firstName": "Sidhdharth",
+      "lastName": "Lakum",
+      "mobileNumber": 1234567890,
+      "email": "lakumsidhdharth2295@gmail.com",
+      "weight": 60,
+      "height": 180,
+      "id": "1422"
+    },
+    {
+      "id": "4718",
+      "firstName": "test",
+      "lastName": "test",
+      "mobileNumber": 1234543212,
+      "email": "test123",
+      "weight": 11,
+      "height": 334
+    },
+    {
+      "id": "cea1",
+      "firstName": "test",
+      "lastName": "test",
+      "mobileNumber": 444444,
+      "email": "444444",
+      "document": {},
+      "weight": 99999,
+      "height": 9999
+    }
+  ]
+}

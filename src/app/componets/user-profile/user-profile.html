@@ -1,0 +1,13 @@
+<div class="card p-4">
+  <ul>
+    @for (item of userData; track $index) {
+    <li>{{item.id}}</li>
+    <li>{{item.name}}</li>
+    <li>{{item.email}}</li>
+    <li>{{item.counry}}</li>
+    <li>
+      <img [src]="item?.profilePic" height="200" width="150" alt="profile-pic">
+    </li>
+    }
+  </ul>
+</div>

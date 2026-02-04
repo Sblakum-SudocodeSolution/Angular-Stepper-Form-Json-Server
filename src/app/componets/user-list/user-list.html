@@ -1,0 +1,32 @@
+<table class="table border">
+  <thead>
+    <tr>
+      <!-- <th>Id</th> -->
+      <th>Username</th>
+      <th>Email</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of userList$ | async; track $index) {
+    <tr>
+      <!-- <td>{{ item.id }}</td> -->
+      <td>{{ item.name }}</td>
+      <td>{{ item.email }}</td>
+      <td class="d-flex gap-3">
+        <button class="btn btn-primary" (click)="viewUser(item.id)">
+          View
+        </button>
+        <button class="btn btn-warning" (click)="onEdit(item.id)">Edit</button>
+        <button class="btn btn-danger" (click)="removeUser(item.id)">
+          Delete
+        </button>
+      </td>
+    </tr>
+    }@empty {
+    <tr>
+      <td>No data found</td>
+    </tr>
+    }
+  </tbody>
+</table>

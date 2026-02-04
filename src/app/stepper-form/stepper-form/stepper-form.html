@@ -1,0 +1,29 @@
+<form [formGroup]="stepperForm" (ngSubmit)="onSubmit()">
+  <mat-stepper linear="true">
+    <mat-step [stepControl]="step1Controls">
+      <ng-template matStepLabel>Step-1</ng-template>
+      <app-step-1 [group]="step1Controls" />
+      <div>
+        <button mat-button matStepperNext type="button">Next</button>
+      </div>
+    </mat-step>
+    <mat-step [stepControl]="step2Controls">
+      <ng-template matStepLabel>Step-2</ng-template>
+      <app-step-2 [group]="step2Controls" />
+      <div>
+        <button mat-button matStepperPrevious type="button">Back</button>
+        <button mat-button matStepperNext type="button">Next</button>
+      </div>
+    </mat-step>
+    <mat-step [stepControl]="step3Controls">
+      <ng-template matStepLabel>Step-3</ng-template>
+      <app-step-3 [group]="step3Controls" />
+      <div>
+        <button mat-button matStepperPrevious type="button">Back</button>
+        <button mat-button type="submit">
+          {{ editMode ? 'Update' : 'Submit' }}
+        </button>
+      </div>
+    </mat-step>
+  </mat-stepper>
+</form>
